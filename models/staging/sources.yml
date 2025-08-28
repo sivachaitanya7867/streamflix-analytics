@@ -1,0 +1,19 @@
+version: 2
+
+sources:
+  - name: streamflix_raw
+    description: "Raw operational data from StreamFlix platform (3.575M records)"
+    
+    tables:
+      - name: users
+        description: "Customer profiles (100K records)"
+      - name: content  
+        description: "Movies and TV shows catalog (25K records)"
+      - name: viewing_events
+        description: "User viewing sessions (2.5M records)"
+      - name: subscriptions
+        description: "User subscription records (150K records)"
+      - name: payments
+        description: "Payment transactions (500K records)"
+      - name: reviews
+        description: "User content reviews (300K records)"

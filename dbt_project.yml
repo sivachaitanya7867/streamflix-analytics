@@ -1,0 +1,49 @@
+# StreamFlix Analytics - SQLite Configuration
+name: 'streamflix_analytics'
+version: '1.0.0'
+config-version: 2
+
+profile: 'streamflix_analytics'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# Model configurations for enterprise analytics
+models:
+  streamflix_analytics:
+    # Staging layer (clean raw data)
+    staging:
+      +materialized: view
+      
+    # Intermediate layer (business logic)  
+    intermediate:
+      +materialized: view
+      
+    # Marts layer (executive analytics)
+    marts:
+      +materialized: table
+
+# Data quality testing
+tests:
+  +severity: error
+  
+# Business variables
+vars:
+  # Analysis date ranges  
+  analysis_start_date: '2022-01-01'
+  analysis_end_date: '2025-08-27'
+  
+  # Engagement scoring weights
+  engagement_weights:
+    session_count: 0.3
+    active_days: 1.5  
+    completion_rate: 0.4
+    content_diversity: 0.8

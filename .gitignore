@@ -1,0 +1,41 @@
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Data files
+*.csv
+tableau_*.csv
+
+# Generated files
+target/
+dbt_packages/
+logs/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+.env
+.venv/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# AWS credentials
+.aws/
+credentials
+
+# Large data files
+data/
+extracts/
